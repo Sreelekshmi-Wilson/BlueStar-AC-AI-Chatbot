@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b63ce">
+  <title>Blue Star AI Support</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-head">
+        <div class="brand-mark">
+          <div class="brand-symbol">★</div>
+          <div><strong>BLUE STAR</strong><span>AI SUPPORT</span></div>
+        </div>
+        <button class="icon-btn close-sidebar" id="closeSidebar" aria-label="Close menu"><i data-lucide="x"></i></button>
+      </div>
+
+      <button class="new-chat" id="newChat"><i data-lucide="plus"></i><span>New conversation</span><kbd>⌘ K</kbd></button>
+
+      <nav class="history-nav">
+        <p class="nav-label">Recent conversations</p>
+        <button class="history-item active" data-prompt="How do I operate my Blue Star AC?">
+          <i data-lucide="message-circle"></i><span>Operating your AC</span>
+        </button>
+        <button class="history-item" data-prompt="How do I clean the AC filters?">
+          <i data-lucide="message-circle"></i><span>Filter cleaning guide</span>
+        </button>
+        <button class="history-item" data-prompt="What is the warranty period for IE324YNU?">
+          <i data-lucide="message-circle"></i><span>Warranty information</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-section product-card">
+        <div class="section-heading"><span>My product</span><i data-lucide="chevron-right"></i></div>
+        <div class="mini-product">
+          <div class="mini-ac"><span></span></div>
+          <div><strong>Split AC</strong><small>2 Ton · 3 Star Inverter</small></div>
+        </div>
+        <div class="spec-row"><span>Model</span><strong>IE324YNU</strong></div>
+        <div class="spec-row"><span>Refrigerant</span><strong>R32</strong></div>
+      </div>
+
+      <div class="sidebar-links">
+        <button data-prompt="Give me the AC specifications"><i data-lucide="sliders-horizontal"></i><span>Specifications</span></button>
+        <button data-prompt="Show me the maintenance and cleaning guide"><i data-lucide="sparkles"></i><span>Maintenance guide</span></button>
+        <button data-prompt="What warranty coverage is available?"><i data-lucide="shield-check"></i><span>Warranty</span></button>
+      </div>
+
+      <a class="support-link" href="tel:18002094191">
+        <div class="support-icon"><i data-lucide="headphones"></i></div>
+        <div><span>Need expert help?</span><strong>1800 209 4659</strong></div>
+        <i data-lucide="phone"></i>
+      </a>
+    </aside>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <main class="chat-panel">
+      <header class="topbar">
+        <button class="icon-btn menu-button" id="openSidebar" aria-label="Open menu"><i data-lucide="menu"></i></button>
+        <div class="assistant-name">
+          <div class="assistant-avatar"><i data-lucide="snowflake"></i></div>
+          <div><strong>Blue Star AI Assistant</strong><span><b></b> Online · usually replies instantly</span></div>
+        </div>
+        <div class="top-actions">
+          <button class="icon-btn" id="clearChat" title="Clear chat"><i data-lucide="trash-2"></i></button>
+          <button class="icon-btn" title="More options"><i data-lucide="ellipsis"></i></button>
+        </div>
+      </header>
+
+      <section class="chat-scroll" id="chatScroll">
+        <div class="welcome" id="welcome">
+          <div class="welcome-copy">
+            <div class="eyebrow"><span></span> BLUE STAR SUPPORT AI</div>
+            <h1>Your Personal <em>AC Assistant</em></h1>
+            <p class="subtitle">Smart answers. Better comfort. Instant support.</p>
+
+            <div class="greeting">
+              <h2>Hello! Welcome to Blue Star AI Support.</h2>
+              <p>How can I help you with your air conditioner today?</p>
+            </div>
+
+            <div class="suggestions">
+              <button class="suggestion" data-prompt="Explain the cooling and operating modes for my Blue Star AC">
+                <span class="suggestion-icon"><i data-lucide="thermometer-sun"></i></span>
+                <span><strong>Cooling & Operating Modes</strong><small>Temperature, fan and mode settings</small></span>
+                <i data-lucide="arrow-up-right"></i>
+              </button>
+              <button class="suggestion" data-prompt="What are the warranty terms and specifications for model IE324YNU?">
+                <span class="suggestion-icon"><i data-lucide="shield-check"></i></span>
+                <span><strong>Warranty & Specifications</strong><small>Model details and coverage</small></span>
+                <i data-lucide="arrow-up-right"></i>
+              </button>
+              <button class="suggestion" data-prompt="What should I do if my AC is not cooling properly?">
+                <span class="suggestion-icon"><i data-lucide="wrench"></i></span>
+                <span><strong>Troubleshooting Problems</strong><small>Diagnose common issues</small></span>
+                <i data-lucide="arrow-up-right"></i>
+              </button>
+              <button class="suggestion" data-prompt="How do I maintain and clean my Blue Star AC?">
+                <span class="suggestion-icon"><i data-lucide="sparkles"></i></span>
+                <span><strong>Maintenance & Cleaning</strong><small>Care guide for lasting comfort</small></span>
+                <i data-lucide="arrow-up-right"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="hero-product">
+            <div class="model-badge"><span>MODEL</span><strong>IE324YNU</strong></div>
+            <div class="hero-glow"></div>
+            <img src="{{ url_for('static', filename='blue-star-preview-01.jpg') }}" alt="Blue Star 2 Ton 3 Star Inverter Split AC">
+            <div class="efficiency-badge"><i data-lucide="leaf"></i><span><small>R32</small><strong>Eco-friendly</strong></span></div>
+          </div>
+        </div>
+        <div class="messages" id="messages" aria-live="polite"></div>
+      </section>
+
+      <footer class="composer-wrap">
+        <form class="composer" id="chatForm">
+          <textarea id="questionInput" rows="1" maxlength="2000" placeholder="Ask anything about your Blue Star AC..."></textarea>
+          <button class="send-button" id="sendButton" type="submit" aria-label="Send message"><i data-lucide="arrow-up"></i></button>
+        </form>
+        <p class="disclaimer">AI can make mistakes. Verify critical safety or warranty details in the user manual.</p>
+      </footer>
+    </main>
+  </div>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
